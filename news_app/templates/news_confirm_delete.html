@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Удаление новости{% endblock %}
+{% block content %}
+<div class="card border-danger">
+    <div class="card-body">
+        <h2 class="text-danger">Удалить новость?</h2>
+        <p class="lead">Вы уверены, что хотите удалить новость <strong>"{{ news.title }}"</strong>?</p>
+        <p class="text-muted">Это действие необратимо.</p>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Да, удалить</button>
+            <a href="{% url 'news_detail' news.pk %}" class="btn btn-secondary">Отмена</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}{{ news.title }}{% endblock %}
+{% block content %}
+<h1>{{ news.title }}</h1>
+<p class="lead">{{ news.summary }}</p>
+<hr>
+<p>{{ news.content|linebreaks }}</p>
+<small class="text-muted">
+    Автор: {{ news.author.username }} | 
+    Создано: {{ news.date_created|date:"d.m.Y H:i" }}
+    {% if news.date_updated != news.date_created %}
+        | Обновлено: {{ news.date_updated|date:"d.m.Y H:i" }}
+    {% endif %}
+</small>
+
+<div class="mt-4">
+    <a href="{% url 'home' %}" class="btn btn-secondary">На главную</a>
+    {% if user == news.author %}
+        <a href="{% url 'news_edit' news.pk %}" class="btn btn-warning">Редактировать</a>
+        <a href="{% url 'news_delete' news.pk %}" class="btn btn-danger">Удалить</a>
+    {% endif %}
+    <a href="/api/news/{{ news.pk }}/?format=json" class="btn btn-outline-primary">API</a>
+</div>
+{% endblock %}

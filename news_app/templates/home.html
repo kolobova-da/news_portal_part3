@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}Главная{% endblock %}
+{% block content %}
+<h1 class="mb-4">Все новости</h1>
+
+{% if page_obj %}
+    {% for news in page_obj %}
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <a href="{% url 'news_detail' news.pk %}" class="text-decoration-none">
+                        {{ news.title }}
+                    </a>
+                </h5>
+                <p class="card-text">{{ news.summary|truncatewords:30 }}</p>
+                <small class="text-muted">
+                    Автор: {{ news.author.username }} | {{ news.date_created|date:"d.m.Y H:i" }}
+                </small>
+            </div>
+        </div>
+    {% endfor %}
+
+    <!-- Пагинация -->
+    {% if page_obj.has_other_pages %}
+        <nav>
+            <ul class="pagination">
+                {% if page_obj.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page=1">Первая</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Предыдущая</a>
+                    </li>
+                {% endif %}
+
+                <li class="page-item active">
+                    <span class="page-link">{{ page_obj.number }}</span>
+                </li>
+
+                {% if page_obj.has_next %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.next_page_number }}">Следующая</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}">Последняя</a>
+                    </li>
+                {% endif %}
+            </ul>
+        </nav>
+    {% endif %}
+{% else %}
+    <div class="alert alert-info">Новостей пока нет. Будьте первым!</div>
+{% endif %}
+
+<a href="{% url 'news_create' %}" class="btn btn-primary mt-3">Добавить новость</a>
+{% endblock %}
